@@ -21,8 +21,8 @@ export function About() {
               ALYO
             </h2>
             <p>
-              Des projets concrets réalisés pour des structures locales avec des résultats visibles. Nos équipes
-              combinent expertise digitale et connaissance du terrain.
+              Je suis Mattéo, fondateur d’Alyo à Angers. Vous m’expliquez ce qui manque à votre club
+              et vous suivez le projet directement avec moi, de la première idée à la livraison.
             </p>
           </article>
         </div>

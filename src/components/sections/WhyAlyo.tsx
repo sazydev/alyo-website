@@ -1,4 +1,4 @@
-import { Fragment } from "react";
+import { ChatsCircleIcon, ClockIcon, ListBulletsIcon, SparkleIcon } from "@phosphor-icons/react/ssr";
 
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionLink } from "@/components/ui/SectionLink";
@@ -6,16 +6,12 @@ import { reasons } from "@/data/home";
 
 import styles from "./OnePage.module.css";
 
-function ReasonIcon({ index }: { index: number }) {
-  const paths = [
-    <Fragment key="web"><circle cx="12" cy="12" r="9" /><path d="M3 12h18" /><path d="M12 3a15 15 0 0 1 4 9 15 15 0 0 1-4 9 15 15 0 0 1-4-9 15 15 0 0 1 4-9Z" /></Fragment>,
-    <Fragment key="image"><path d="m12 3 1.8 3.6L18 8.4l-3 3 .7 4.2L12 14l-3.7 1.6.7-4.2-3-3 4.2-1.8L12 3Z" /></Fragment>,
-    <Fragment key="time"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></Fragment>,
-    <Fragment key="support"><path d="M4 6h16v12H4Z" /><path d="m4 8 8 5 8-5" /></Fragment>,
-  ];
-
-  return <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">{paths[index]}</svg>;
-}
+const reasonIcons = {
+  "01": ListBulletsIcon,
+  "02": SparkleIcon,
+  "03": ClockIcon,
+  "04": ChatsCircleIcon,
+} as const;
 
 export function WhyAlyo() {
   return (
@@ -34,27 +30,30 @@ export function WhyAlyo() {
               ON S’OCCUPE DE VOTRE IMAGE
             </h2>
           </Reveal>
-          <Reveal delay={100}>
+          <Reveal delay={45}>
             <p className={styles.whyIntro}>
-              Pas besoin de maîtriser le web ou le design. Alyo aide les clubs, associations et structures locales à
-              rendre leur communication plus claire et simple à gérer.
+              Votre club n’a pas d’équipe com’ ? Je prends le relais sur le site et les visuels,
+              en tenant compte du temps de vos bénévoles et de votre budget.
             </p>
           </Reveal>
           <div className={styles.reasonsList}>
-            {reasons.map((reason, index) => (
-              <Reveal key={reason.title} delay={(index + 1) * 100}>
-                <article className={styles.reasonCard}>
-                  <span className={styles.reasonIcon}><ReasonIcon index={index} /></span>
-                  <span className={styles.reasonText}>
-                    <strong>{reason.title}</strong>
-                    <span>{reason.description}</span>
-                  </span>
-                </article>
-              </Reveal>
-            ))}
+            {reasons.map((reason, index) => {
+              const Icon = reasonIcons[reason.number];
+              return (
+                <Reveal key={reason.title} delay={index * 45}>
+                  <article className={styles.reasonCard}>
+                    <span className={styles.reasonIcon}><Icon weight="duotone" aria-hidden="true" focusable="false" /></span>
+                    <span className={styles.reasonText}>
+                      <strong>{reason.title}</strong>
+                      <span>{reason.description}</span>
+                    </span>
+                  </article>
+                </Reveal>
+              );
+            })}
           </div>
         </div>
-        <Reveal delay={200}>
+        <Reveal delay={90}>
           <article className={styles.whyFeature}>
             <h3>Votre communication ne devrait pas être une corvée.</h3>
             <p>

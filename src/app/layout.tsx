@@ -1,22 +1,25 @@
 import type { Metadata, Viewport } from "next";
-import { DM_Sans, Syne } from "next/font/google";
+import localFont from "next/font/local";
 import type { ReactNode } from "react";
 
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
+import { WheelScroll } from "@/components/layout/WheelScroll";
 import { CookieConsent } from "@/components/layout/CookieConsent";
 import { HOME_DESCRIPTION, HOME_TITLE, SITE_NAME, SITE_URL } from "@/data/seo";
 
 import "./globals.css";
 
-const syne = Syne({
-  subsets: ["latin"],
+const syne = localFont({
+  src: "./fonts/syne-latin.woff2",
+  weight: "400 800",
   variable: "--font-syne",
   display: "swap",
 });
 
-const dmSans = DM_Sans({
-  subsets: ["latin"],
+const dmSans = localFont({
+  src: "./fonts/dm-sans-latin.woff2",
+  weight: "100 1000",
   variable: "--font-dm-sans",
   display: "swap",
 });
@@ -69,6 +72,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
           Aller au contenu principal
         </a>
         <Header />
+        <WheelScroll />
         <div className="site-content" id="main-content" tabIndex={-1}>
           {children}
         </div>

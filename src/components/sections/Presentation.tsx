@@ -20,7 +20,7 @@ export function Presentation() {
           />
         </Reveal>
 
-        <Reveal className={styles.presentationText} delay={200}>
+        <Reveal className={styles.presentationText} delay={90}>
           <span className={styles.tagLabel}>Pensé pour les clubs</span>
           <h2>Une présence digitale pensée pour donner confiance à vos <span>sponsors et adhérents</span></h2>
           <p>

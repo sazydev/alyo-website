@@ -8,13 +8,12 @@
   margin: 0 auto;
   border: 1px solid rgb(31 60 255 / 14%);
   border-radius: 22px;
-  background: rgb(255 255 255 / 96%);
+  background: rgb(255 255 255 / 98%);
   box-shadow: 0 24px 70px rgb(10 26 92 / 18%);
   color: #0a1a5c;
   opacity: 0;
   pointer-events: none;
   transform: translateY(calc(100% + 28px));
-  backdrop-filter: blur(16px);
   transition: opacity 0.28s ease, transform 0.28s ease;
 }
 

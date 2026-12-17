@@ -40,7 +40,7 @@ export function Hero() {
           DÉVELOPPEZ
         </h1>
 
-        <p>Une présence digitale simple et efficace pour attirer plus d&apos;adhérents</p>
+        <p>Sites web, affiches et visuels pour les clubs et associations sportives.</p>
 
         <SectionLink href="#presentation" className={styles.button}>
           Découvrir Alyo

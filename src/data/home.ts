@@ -63,6 +63,15 @@ export const reasons = [
 
 export const projects = [
   {
+    slug: "segre-tennis-de-table",
+    name: "Segré Tennis de Table",
+    title: "Logo et site web du club",
+    type: "Club sportif",
+    description:
+      "Pour Segré Tennis de Table, tout était à créer. J’ai dessiné le logo et développé le site de A à Z, des fiches d’inscription aux résultats des équipes.",
+    href: "https://segre-tennis-de-table.netlify.app/",
+  },
+  {
     slug: "segre-basket",
     name: "Segré Basket",
     title: "Site web club sportif",
@@ -79,15 +88,6 @@ export const projects = [
     description:
       "Refonte du logo et conception du site d’ESCA’L : présentation de l’association, activités, actualités et informations pratiques pour les adhérents et les familles.",
     href: "https://escalmds.netlify.app/",
-  },
-  {
-    slug: "nova",
-    name: "Nova",
-    title: "Projet e-commerce Nova",
-    type: "E-commerce",
-    description:
-      "Création de l’identité visuelle et du site e-commerce : univers graphique, direction artistique et présentation cohérente des produits.",
-    href: "https://novamds.netlify.app/",
   },
 ] as const;
 

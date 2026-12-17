@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import type { ReactNode } from "react";
 
 type RevealProps = {
@@ -9,37 +9,35 @@ type RevealProps = {
   delay?: number;
 };
 
+let observer: IntersectionObserver | undefined;
+
+function revealEntries(entries: IntersectionObserverEntry[]) {
+  for (const entry of entries) {
+    if (!entry.isIntersecting) continue;
+
+    const element = entry.target;
+    element.setAttribute("data-visible", "true");
+    observer?.unobserve(element);
+  }
+}
+
 export function Reveal({ children, className, delay = 0 }: RevealProps) {
   const elementRef = useRef<HTMLDivElement>(null);
-  const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
     const element = elementRef.current;
+    if (!element) return;
 
-    if (!element) {
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-          observer.unobserve(element);
-        }
-      },
-      { threshold: 0.1 },
-    );
-
+    // Reveal just before the content enters the viewport, in either direction.
+    observer ??= new IntersectionObserver(revealEntries, { rootMargin: "180px 0px" });
     observer.observe(element);
-
-    return () => observer.disconnect();
+    return () => observer?.unobserve(element);
   }, []);
 
   return (
     <div
       ref={elementRef}
       className={["reveal", className].filter(Boolean).join(" ")}
-      data-visible={isVisible}
       style={{ transitionDelay: `${delay}ms` }}
     >
       {children}

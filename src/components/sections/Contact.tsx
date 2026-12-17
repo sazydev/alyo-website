@@ -1,18 +1,10 @@
+import { EnvelopeSimpleIcon, MapPinIcon, PhoneIcon } from "@phosphor-icons/react/ssr";
+
 import { Reveal } from "@/components/ui/Reveal";
 import { projectTypes } from "@/data/home";
 import { siteConfig } from "@/data/site";
 
 import styles from "./OnePage.module.css";
-
-function ContactIcon({ type }: { type: "email" | "phone" | "location" }) {
-  if (type === "email") {
-    return <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6h16v12H4V6Z" /><path d="m4 7 8 6 8-6" /></svg>;
-  }
-  if (type === "phone") {
-    return <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8.4 4.7 10 8.4c.2.5.1 1.1-.3 1.5l-1 1c1.2 2.3 3.1 4.2 5.4 5.4l1-1c.4-.4 1-.5 1.5-.3l3.7 1.6c.6.3.9.9.8 1.5l-.5 2.2c-.1.6-.7 1-1.3 1C10.4 21 3 13.6 3 4.7c0-.6.4-1.2 1-1.3l2.2-.5c.6-.1 1.3.2 1.5.8Z" /></svg>;
-  }
-  return <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s7-5.2 7-12a7 7 0 1 0-14 0c0 6.8 7 12 7 12Z" /><circle cx="12" cy="9" r="3" /></svg>;
-}
 
 export function Contact() {
   return (
@@ -26,21 +18,21 @@ export function Contact() {
           <p>Vous avez besoin d’un site, d’une identité visuelle ou de supports de communication ? Présentez votre projet en quelques lignes.</p>
           <div className={styles.contactInfoList}>
             <a className={styles.contactInfoItem} href={`mailto:${siteConfig.email}`}>
-              <span className={styles.contactInfoIcon}><ContactIcon type="email" /></span>
+              <span className={styles.contactInfoIcon}><EnvelopeSimpleIcon weight="duotone" aria-hidden="true" focusable="false" /></span>
               <span><strong>Email</strong><small>{siteConfig.email}</small></span>
             </a>
             <a className={styles.contactInfoItem} href={siteConfig.phoneHref}>
-              <span className={styles.contactInfoIcon}><ContactIcon type="phone" /></span>
+              <span className={styles.contactInfoIcon}><PhoneIcon weight="duotone" aria-hidden="true" focusable="false" /></span>
               <span><strong>Téléphone</strong><small>{siteConfig.phoneLabel}</small></span>
             </a>
             <div className={styles.contactInfoItem}>
-              <span className={styles.contactInfoIcon}><ContactIcon type="location" /></span>
+              <span className={styles.contactInfoIcon}><MapPinIcon weight="duotone" aria-hidden="true" focusable="false" /></span>
               <span><strong>Localisation</strong><small>{siteConfig.location}</small></span>
             </div>
           </div>
         </Reveal>
 
-        <Reveal className={styles.contactCard} delay={200}>
+        <Reveal className={styles.contactCard} delay={90}>
           <form className={styles.contactForm} action="https://formspree.io/f/xykowkyj" method="POST">
             <input type="hidden" name="_subject" value="Nouveau projet Alyo" />
             <div className={styles.formRow}>
@@ -74,7 +66,7 @@ export function Contact() {
             </label>
             <button className={styles.contactSubmit} type="submit">
               Envoyer la demande
-              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
             </button>
           </form>
         </Reveal>

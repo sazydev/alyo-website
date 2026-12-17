@@ -13,87 +13,62 @@ const MOBILE_BREAKPOINT = 860;
 
 type MainNavigationHref = (typeof mainNavigation)[number]["href"];
 
-const navigationSections = mainNavigation.map((item) => ({
-  href: item.href,
-  sectionId: item.href === "/" ? "hero" : item.href.split("#")[1],
-}));
-
 export function Header() {
   const pathname = usePathname();
   const [isVisible, setIsVisible] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [activeHref, setActiveHref] = useState<MainNavigationHref | null>(
-    pathname === "/" ? "/" : null,
-  );
+  const [activeHref, setActiveHref] = useState<MainNavigationHref>("/");
   const burgerRef = useRef<HTMLButtonElement>(null);
   const backRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    const mediaQuery = window.matchMedia(`(max-width: ${MOBILE_BREAKPOINT}px)`);
+    if (pathname !== "/") return;
 
-    const updateVisibility = () => {
-      setIsVisible(
-        pathname !== "/" ||
-          mediaQuery.matches ||
-          window.scrollY > window.innerHeight * 0.8,
-      );
-    };
+    const sections = mainNavigation.map(({ href }) => ({
+      href,
+      id: href === "/" ? "hero" : href.split("#")[1],
+      top: 0,
+    }));
+    let previousHref: MainNavigationHref | undefined;
+    let previousVisibility: boolean | undefined;
 
-    updateVisibility();
-    window.addEventListener("scroll", updateVisibility, { passive: true });
-    mediaQuery.addEventListener("change", updateVisibility);
-
-    return () => {
-      window.removeEventListener("scroll", updateVisibility);
-      mediaQuery.removeEventListener("change", updateVisibility);
-    };
-  }, [pathname]);
-
-  useEffect(() => {
-    let frame = 0;
-
-    const updateActiveSection = () => {
-      if (pathname !== "/") {
-        setActiveHref(null);
-        return;
+    const updateNavigation = () => {
+      const y = window.scrollY;
+      const visible = y > window.innerHeight * 0.8;
+      if (visible !== previousVisibility) {
+        previousVisibility = visible;
+        setIsVisible(visible);
       }
 
-      const activationLine =
-        window.scrollY + Math.min(window.innerHeight * 0.25, 180);
-      let currentHref: MainNavigationHref = "/";
-
-      navigationSections.forEach((item) => {
-        if (!item.sectionId) {
-          return;
-        }
-
-        const section = document.getElementById(item.sectionId);
-
-        if (section && section.offsetTop <= activationLine) {
-          currentHref = item.href;
-        }
-      });
-
-      setActiveHref((current) =>
-        current === currentHref ? current : currentHref,
-      );
+      const activationLine = y + Math.min(window.innerHeight * 0.25, 180);
+      let href: MainNavigationHref = "/";
+      for (const section of sections) {
+        if (section.top <= activationLine) href = section.href;
+      }
+      if (href !== previousHref) {
+        previousHref = href;
+        setActiveHref(href);
+      }
     };
 
-    const scheduleUpdate = () => {
-      window.cancelAnimationFrame(frame);
-      frame = window.requestAnimationFrame(updateActiveSection);
+    // Measure on layout changes, not on every frame of a wheel gesture.
+    const measure = () => {
+      for (const section of sections) {
+        section.top = document.getElementById(section.id)?.offsetTop ?? Infinity;
+      }
+      updateNavigation();
     };
 
-    scheduleUpdate();
-    window.addEventListener("scroll", scheduleUpdate, { passive: true });
-    window.addEventListener("resize", scheduleUpdate, { passive: true });
-    window.addEventListener("hashchange", scheduleUpdate);
+    const observer = new ResizeObserver(measure);
+    document.querySelectorAll("main > section").forEach((section) => observer.observe(section));
+    measure();
+    window.addEventListener("scroll", updateNavigation, { passive: true });
+    window.addEventListener("resize", measure);
 
     return () => {
-      window.cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", scheduleUpdate);
-      window.removeEventListener("resize", scheduleUpdate);
-      window.removeEventListener("hashchange", scheduleUpdate);
+      observer.disconnect();
+      window.removeEventListener("scroll", updateNavigation);
+      window.removeEventListener("resize", measure);
     };
   }, [pathname]);
 
@@ -138,7 +113,7 @@ export function Header() {
   return (
     <>
       <header
-        className={`${styles.header} ${isVisible ? styles.visible : ""}`}
+        className={`${styles.header} ${pathname !== "/" || isVisible ? styles.visible : ""}`}
         id="mainHeader"
       >
         <div className={styles.backdrop} aria-hidden="true" />
@@ -149,7 +124,7 @@ export function Header() {
 
         <MobileMenu
           isOpen={isMenuOpen}
-          activeHref={activeHref}
+          activeHref={pathname === "/" ? activeHref : null}
           backRef={backRef}
           onClose={closeMenu}
           onBack={closeMenuAndReturnFocus}
